@@ -1,12 +1,16 @@
 "use client";
 
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { useCart } from "./CartProvider";
 import styles from "./flowingCart.module.css";
 
 export default function FloatingCart() {
   const { getTotalQuantity } = useCart();
+  const pathname = usePathname();
   const quantity = getTotalQuantity();
+
+  if (pathname?.startsWith("/admin")) return null;
 
   return (
     <Link href="/cart" className={styles.floatingCart} aria-label="View cart">

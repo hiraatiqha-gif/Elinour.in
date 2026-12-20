@@ -1,10 +1,11 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import Link from "next/link";
 import { useCart } from "@/components/Cart/CartProvider";
 import { useWishlist } from "@/components/Wishlist/WishlistProvider";
 import { formatPrice, getDiscountPercentage } from "@/lib/productHelpers";
+import { track } from "@/lib/meta/track";
 import AccordionItem from "./AccordionItem";
 import styles from "./product.module.css";
 
@@ -26,6 +27,17 @@ export default function ProductInfo({ product }) {
   const [quantity, setQuantity] = useState(1);
   const [addedToCart, setAddedToCart] = useState(false);
   const [selectedColour, setSelectedColour] = useState("");
+
+  useEffect(() => {
+    track("ViewContent", {
+      content_ids: [product.id],
+      content_name: product.name,
+      content_type: "product",
+      content_category: product.category,
+      value: product.price,
+      currency: "INR",
+    });
+  }, [product.id, product.name, product.category, product.price]);
 
   const discountPercentage = getDiscountPercentage(
     product.price,

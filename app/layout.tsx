@@ -5,6 +5,7 @@ import { WishlistProvider } from "@/components/Wishlist/WishlistProvider";
 import Navbar from "@/components/Navbar/navbar";
 import Footer from "@/components/Footer/footer";
 import FloatingCart from "@/components/Cart/flowingCart";
+import MetaPixel from "@/components/Analytics/MetaPixel";
 import "./globals.css";
 
 const inter = Inter({
@@ -40,6 +41,7 @@ export default function RootLayout({
             <FloatingCart />
           </WishlistProvider>
         </CartProvider>
+        <MetaPixel />
       </body>
     </html>
   );

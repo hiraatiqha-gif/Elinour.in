@@ -3,12 +3,12 @@ import { notFound } from "next/navigation";
 import ProductGallery from "@/components/Product/ProductGallery";
 import ProductInfo from "@/components/Product/ProductInfo";
 import RelatedProducts from "@/components/Product/RelatedProducts";
-import { getAllProducts, getProductBySlug } from "@/lib/productHelpers";
+import { getAllProducts, getProductBySlug, getRelatedProducts } from "@/lib/products";
 import styles from "@/components/Product/product.module.css";
 
 export async function generateMetadata({ params }) {
   const { slug } = await params;
-  const product = getProductBySlug(slug);
+  const product = await getProductBySlug(slug);
 
   if (!product) {
     return {
@@ -26,18 +26,21 @@ export async function generateMetadata({ params }) {
 }
 
 export async function generateStaticParams() {
-  return getAllProducts().map((product) => ({
+  const products = await getAllProducts();
+  return products.map((product) => ({
     slug: product.slug,
   }));
 }
 
 export default async function ProductPage({ params }) {
   const { slug } = await params;
-  const product = getProductBySlug(slug);
+  const product = await getProductBySlug(slug);
 
   if (!product) {
     notFound();
   }
+
+  const related = await getRelatedProducts(product.id, 4);
 
   return (
     <div className={styles.productContainer}>
@@ -58,7 +61,7 @@ export default async function ProductPage({ params }) {
         <ProductInfo product={product} />
       </div>
 
-      <RelatedProducts productId={product.id} />
+      <RelatedProducts products={related} />
     </div>
   );
 }

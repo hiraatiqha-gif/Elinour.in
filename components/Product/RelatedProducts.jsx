@@ -1,12 +1,9 @@
 "use client";
 
 import ProductCard from "@/components/Shop/ProductCard";
-import { getRelatedProducts } from "@/lib/productHelpers";
 import styles from "./product.module.css";
 
-export default function RelatedProducts({ productId }) {
-  const relatedProducts = getRelatedProducts(productId, 4);
-
+export default function RelatedProducts({ products: relatedProducts = [] }) {
   if (relatedProducts.length === 0) {
     return null;
   }
