@@ -4,6 +4,7 @@ import { useState } from "react";
 import Link from "next/link";
 import { useCart } from "@/components/Cart/CartProvider";
 import { formatPrice } from "@/lib/productHelpers";
+import { track } from "@/lib/meta/track";
 import styles from "./cart.module.css";
 
 const WHATSAPP_NUMBER = "+919013289252";
@@ -23,6 +24,17 @@ export default function CartPage() {
 
   const handleCheckout = () => {
     if (cart.length === 0) return;
+
+    const eventData = {
+      content_ids: cart.map((item) => item.id),
+      content_type: "product",
+      contents: cart.map((item) => ({ id: item.id, quantity: item.quantity })),
+      num_items: cart.reduce((n, item) => n + item.quantity, 0),
+      value: total,
+      currency: "INR",
+    };
+    track("InitiateCheckout", eventData);
+    track("Contact", { value: total, currency: "INR" });
 
     const itemsList = cart
       .map((item) => `• ${item.name} x${item.quantity} - ${formatPrice(item.price * item.quantity)}`)

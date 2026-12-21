@@ -1,16 +1,14 @@
 "use client";
 
-import { getCategories } from "@/lib/productHelpers";
 import styles from "./shop.module.css";
 
 export default function FilterBar({
+  categories = [],
   selectedCategory,
   onCategoryChange,
   selectedTag,
   onTagChange,
 }) {
-  const categories = getCategories();
-
   return (
     <div className={styles.filterBar}>
       <div className={styles.filterGroup}>

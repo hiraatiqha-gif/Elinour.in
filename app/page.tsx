@@ -1,4 +1,3 @@
-"use client";
 import Navbar from "@/components/Navbar/navbar"
 import Hero from "@/components/Hero/hero";
 import ProductShowcase from "@/components/Showcase/ProductShowcase";
@@ -6,11 +5,11 @@ import Reviews from "@/components/Reviews/reviews";
 import FAQ from "@/components/FAQ/faq";
 import WornByCustomers from "@/components/WornByCustomers/wornByCustomers";
 import Footer from "@/components/Footer/footer";
-import { getProductsByTag } from "@/lib/productHelpers";
+import { getProductsByTag } from "@/lib/products";
 
-export default function Home() {
-  const newArrivals = getProductsByTag("new-arrival").slice(0, 4);
-  const bestsellers = getProductsByTag("bestseller").slice(0, 4);
+export default async function Home() {
+  const newArrivals = (await getProductsByTag("new-arrival")).slice(0, 4);
+  const bestsellers = (await getProductsByTag("bestseller")).slice(0, 4);
 
   return (
     <main>

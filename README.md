@@ -1,5 +1,27 @@
 This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
 
+## Backend setup (Supabase + Meta CAPI)
+
+1. Create a Supabase project. Copy `.env.example` to `.env.local` and fill in the Supabase URL, anon key and service-role key. Add the same vars in Vercel → Project → Settings → Environment Variables.
+2. In the Supabase SQL editor, run the files in `supabase/migrations/` in order (`0001`, `0002`, `0003`).
+3. Products are managed in the admin dashboard (the original catalogue has already been imported, and its photos live in the `product-images` Storage bucket).
+4. Create the admin user: Supabase → Authentication → Users → *Add user* (email + password). Then run in the SQL editor:
+   ```sql
+   insert into public.admins (user_id)
+   select id from auth.users where email = 'you@example.com';
+   ```
+5. Sign in at `/admin`.
+6. Meta: set `NEXT_PUBLIC_META_PIXEL_ID` and `META_CAPI_ACCESS_TOKEN` (Events Manager → your Pixel → Settings → *Generate access token*). While testing, set `META_TEST_EVENT_CODE` and watch Events Manager → Test Events. Remove it in production.
+
+Products are cached with the `products` tag and revalidated automatically whenever something is saved in the admin.
+
+To test every admin action end to end (uses a temporary admin and test product, cleans up after itself):
+
+```bash
+npm run build && npm start
+node --env-file=.env.local scripts/test-admin-actions.mjs
+```
+
 ## Getting Started
 
 First, run the development server:
